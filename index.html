@@ -4,54 +4,55 @@
     <title>Search for a Value</title>
 </head>
 <body>
-
     <h1>Search for a Value</h1>
-
     <label>Enter array values (separated by commas):</label>
     <br>
     <input type="text" id="arrayInput">
-
     <br><br>
-
     <label>Enter value to search:</label>
     <br>
     <input type="text" id="searchValue">
-
     <br><br>
-
     <button onclick="searchArray()">Search</button>
-
     <h2>Result:</h2>
-
     <p id="result"></p>
-
     <script>
+        function parseArray(input) {
+            let array = [];
+            let current = "";
+            for (let i = 0; i < input.length; i++) {
+                let ch = input[i];
+                if (ch === ",") {
+                    array.push(current.trim());
+                    current = "";
+                } else {
+                    current += ch;
+                }
+            }
+            array.push(current.trim());
+            return array;
+        }
+
         function searchArray() {
-
             let input = document.getElementById("arrayInput").value;
-            let searchValue = document.getElementById("searchValue").value;
-
-            let array = input.split(",");
+            let searchValue = document.getElementById("searchValue").value.trim();
+            let array = parseArray(input);
             let found = false;
 
             for (let i = 0; i < array.length; i++) {
-
-                if (array[i].trim() == searchValue.trim()) {
-
-                    document.getElementById("result").innerHTML =
+                if (array[i] === searchValue) {
+                    document.getElementById("result").textContent =
                         'Value "' + searchValue + '" found at index ' + i + '.';
-
                     found = true;
                     break;
                 }
             }
 
-            if (found == false) {
-                document.getElementById("result").innerHTML =
+            if (found === false) {
+                document.getElementById("result").textContent =
                     'Value "' + searchValue + '" does not exist in the array.';
             }
         }
     </script>
-
 </body>
 </html>
